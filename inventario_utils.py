@@ -13,6 +13,25 @@ def find_sheet(sheetnames, target):
     return None
 
 
+INVENTORY_MARKER = 'RENTABILIDAD DEL INVENTARIO'
+
+
+def _find_resumen_sheet(wb):
+    """Pick the inventory RESUMEN sheet.
+
+    Workbooks may hold other 'Resumen ...' sheets (e.g. a financial
+    'Resumen 2026' placed first), so prefer the first 'resumen' sheet that
+    contains the inventory section marker; fall back to the first 'resumen'
+    sheet for older files without the marker.
+    """
+    candidates = [n for n in wb.sheetnames if 'resumen' in n.strip().lower()]
+    for name in candidates:
+        for row in wb[name].iter_rows(values_only=True):
+            if any(isinstance(v, str) and INVENTORY_MARKER in v.upper() for v in row):
+                return name
+    return candidates[0] if candidates else None
+
+
 def parse_resumen_inventario(wb):
     """Extract Stock Libre breakdown for Planta and China from the RESUMEN sheet.
 
@@ -22,12 +41,7 @@ def parse_resumen_inventario(wb):
     """
     import pandas as pd
 
-    resumen_sheet = None
-    for name in wb.sheetnames:
-        if 'resumen' in name.strip().lower():
-            resumen_sheet = name
-            break
-
+    resumen_sheet = _find_resumen_sheet(wb)
     if not resumen_sheet:
         return None
 

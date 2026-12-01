@@ -71,6 +71,32 @@ def test_parse_resumen_inventario_extracts_planta_and_china():
 
 
 
+def test_parse_resumen_inventario_skips_other_resumen_sheets():
+    """A financial 'Resumen 2026' sheet placed first must not be parsed as inventory."""
+    import openpyxl
+    from inventario_utils import parse_resumen_inventario
+
+    wb = openpyxl.Workbook()
+    other = wb.active
+    other.title = "Resumen 2026"
+    other.cell(4, 3, "TM en Almacén de Yantai Jiahong")
+    other.cell(5, 3, 28859236)
+    other.cell(5, 4, 3326524.7)
+
+    ws = wb.create_sheet("Resumen Inventario")
+    ws.cell(5, 6, "RENTABILIDAD DEL INVENTARIO")
+    ws.cell(7, 3, "POTA FILETE")
+    ws.cell(7, 4, 100.5)
+    ws.cell(8, 3, "TOTAL")
+    ws.cell(8, 4, 100.5)
+
+    res = parse_resumen_inventario(wb)
+    assert res is not None
+    assert res['tot_planta'] == 100.5
+    assert res['tot_china'] == 0
+    assert list(res['planta']['PRODUCTO']) == ["POTA FILETE"]
+
+
 def test_parse_resumen_inventario_returns_none_without_sheet():
     import openpyxl
     from inventario_utils import parse_resumen_inventario
