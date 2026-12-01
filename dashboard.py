@@ -1111,11 +1111,11 @@ with tab1:
                 "REPRODUCTOR": 2426.15,
             },
             (2026, 11): {
-                "ALAS CONGELADAS": 1768.13,
-                "ALAS COCIDAS": 3773.28,
+                "ALAS CONGELADAS": 1554.38,
+                "ALAS COCIDAS": 3775.75,
                 "FILETE COCIDO": 3352.77,
                 "FILETE CONGELADO": 2000.00,
-                "NUCA": 1315.36,
+                "NUCA": 1277.29,
                 "TENTACULO": 2500.00,
             },
         }
