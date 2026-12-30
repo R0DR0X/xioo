@@ -1118,9 +1118,8 @@ with tab1:
                 "TENTACULO": 2500.00,
             },
             (2026, 12): {
-                "ALAS CONGELADAS": 1875.00,
-                "FILETE COCIDO": 1876.55,
-                "NUCA": 1616.47,
+                "FILETE CONGELADO": 1876.55,
+                "NUCA": 1519.80,
             },
         }
         
